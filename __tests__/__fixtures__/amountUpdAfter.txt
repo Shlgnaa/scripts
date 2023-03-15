@@ -1,0 +1,8 @@
+update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '181.000000', AmountFull = '181.000000'
+where RequestType = 'processRequest' and InsertedDateTime > '2023-03-16 00:19:42.412' and EShopId = '8973899133'
+
+update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '1522.000000', AmountFull = '1522.000000'
+where RequestType = 'processRequest' and InsertedDateTime > '2023-03-16 00:19:42.413' and EShopId = '8973954894'
+
+update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '2263.000000', AmountFull = '2263.000000'
+where RequestType = 'processRequest' and InsertedDateTime > '2023-03-16 00:19:42.414' and EShopId = '8974127179'
