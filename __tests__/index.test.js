@@ -39,7 +39,7 @@ test('coordUpd', async () => {
   expect(fu).toEqual(equal);
 });
 
-test('amountUpd', async () => {
+test('amountUpd', () => {
   const data = getPath('amountUpdBefore.txt');
   const fu = script.amountUpd(data);
   const equal = `update test_table set amount_1 = '148.000000', amount_2 = '148.000000'
