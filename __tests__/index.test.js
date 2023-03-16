@@ -42,12 +42,11 @@ test('coordUpd', async () => {
 test('amountUpd', async () => {
   const data = getPath('amountUpdBefore.txt');
   const fu = script.amountUpd(data);
-  const equal = `update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '181.000000', AmountFull = '181.000000'
-where RequestType = 'processRequest' and InsertedDateTime > '${getCurrentFormattedDate()}' and EShopId = '8973899133'\n
-update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '1522.000000', AmountFull = '1522.000000'
-where RequestType = 'processRequest' and InsertedDateTime > '${getCurrentFormattedDate()}' and EShopId = '8973954894'\n
-update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '2263.000000', AmountFull = '2263.000000'
-where RequestType = 'processRequest' and InsertedDateTime > '${getCurrentFormattedDate()}' and EShopId = '8974127179'
-`;
+  const equal = `update test_table set amount_1 = '148.000000', amount_2 = '148.000000'
+where type = 'processing' and created_at > '${getCurrentFormattedDate()}' and id = '11122267'\n
+update test_table set amount_1 = '158.000000', amount_2 = '158.000000'
+where type = 'processing' and created_at > '${getCurrentFormattedDate()}' and id = '11122268'\n
+update test_table set amount_1 = '2168.000000', amount_2 = '2168.000000'
+where type = 'processing' and created_at > '${getCurrentFormattedDate()}' and id = '11122269'\n`;
   expect(fu).toEqual(equal);
 });

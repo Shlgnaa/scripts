@@ -1,23 +1,23 @@
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '55.770664', longitude = '37.684074'
-WHERE shipping_group_id = 'sg8631138941'
+WHERE item_id = 'sg8631138941'
 
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '41.303306', longitude = '56.365094'
-WHERE shipping_group_id = 'sg8664245927'
+WHERE item_id = 'sg8664245927'
 
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '45.0788922', longitude = '42.0182486'
-WHERE shipping_group_id = 'sg8627404331'
+WHERE item_id = 'sg8627404331'
 
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '51.812776', longitude = '107.615916'
-WHERE shipping_group_id = 'sg8746370480'
+WHERE item_id = 'sg8746370480'
 
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '51.812776', longitude = '107.615916'
-WHERE shipping_group_id = 'sg8746370482'
+WHERE item_id = 'sg8746370482'
 
-UPDATE letu_shipping_group
+UPDATE test_table
 SET latitude = '5112.8127476', longitude = '1307.6159126'
-WHERE shipping_group_id = 'sg874637a0482'
+WHERE item_id = 'sg874637a0482'

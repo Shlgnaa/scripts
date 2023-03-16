@@ -62,10 +62,10 @@ export default {
       .split('\n') // деление на апдейты
       .filter(({ length: i }) => i)
       .map((i) => {
-        const [shippingGroupId, latitude, longitude] = i.split(/\s+/g);
-        return `UPDATE letu_shipping_group
+        const [id, latitude, longitude] = i.split(/\s+/g);
+        return `UPDATE test_table
 SET latitude = '${latitude}', longitude = '${longitude}'
-WHERE shipping_group_id = '${shippingGroupId}'\n`;
+WHERE item_id = '${id}'\n`;
       })
       .join('\n');
     return query;
@@ -75,15 +75,15 @@ WHERE shipping_group_id = '${shippingGroupId}'\n`;
       .replace(/,/g, '.')
       .split('\n')
       .map((i) => {
-        const [eshopId, amount] = i.split(/\s+/g);
+        const [id, amount] = i.split(/\s+/g);
         const currentDate = new Date();
         currentDate.setHours(currentDate.getHours() + 3);
         const formattedDate = currentDate
           .toISOString()
           .slice(0, 19)
           .replace('T', ' ');
-        return `update [Exchange_DAX_Letu].[dbo].[tblATGtoAxaptaHead] set AmountPurch = '${amount}', AmountFull = '${amount}'
-where RequestType = 'processRequest' and InsertedDateTime > '${formattedDate}' and EShopId = '${eshopId}'\n`;
+        return `update test_table set amount_1 = '${amount}', amount_2 = '${amount}'
+where type = 'processing' and created_at > '${formattedDate}' and id = '${id}'\n`;
       })
       .join('\n');
     return query;
