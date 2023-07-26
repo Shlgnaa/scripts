@@ -21,7 +21,21 @@ const getHighLowDiff = async () => {
   return highLowDiff;
 };
 
+const getOrderBook = async (coinName, depth = 5) => {
+  const redactedName = coinName.toUpperCase();
+  const url = `https://api.bittrex.com/v3/markets/${redactedName}/orderbook?depth=500`;
+  const response = await axios.get(url);
+  const coinData = response.data; // объект из двух масивов (bid/зеленое, ask/красное) объектов (quantity, rate)
+
+  const bidItems = coinData.bid.map((item) => `quantity: '${item.quantity}', rate: '${item.rate}'`).slice(0, depth).join(',\n');
+  const askItems = coinData.ask.map((item) => `quantity: '${item.quantity}', rate: '${item.rate}'`).slice(0, depth).join(',\n');
+
+  const message = `Bid:\n${bidItems}\nAsk:\n${askItems}`;
+  return message;
+};
+
 export {
   getCoinInfo,
+  getOrderBook,
   getHighLowDiff,
 };

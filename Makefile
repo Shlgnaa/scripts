@@ -4,23 +4,20 @@ push:
 test:
 	npx jest
 
-driver:
-	node bin/addDriver.js > output.csv
-
 getin:
 	node bin/getIn.js > output
 
-amount:
-	node bin/amountUpd.js > output
+getdiff:
+	node bin/getDiff.js > output
 
-coord:
-	node bin/coordUpd.js > output
-
-status:
-	node bin/statusUpd.js > output
+parse:
+	node bin/jsonParse.js > output	
 
 info:
 	node bin/getCoinInfo.js > output
 
 diff:
-	node bin/getHighLowDiff.js > output
+	node bin/getHighLowDiff.js > output	
+
+book:
+	node bin/getOrderBook.js > output

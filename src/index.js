@@ -4,30 +4,6 @@ import path from 'path';
 const readFile = (filename) => fs.readFileSync(path.resolve(filename), 'utf8');
 
 export default {
-  addDriver(file) {
-    const reg = (str) => str.replace(/ /g, ',').replace(/[0-9]/g, '');
-    const csvHeader = 'CompanyName,Occupation,LastName,FirstName,MiddleName,Phone,PersonalNr,TerminalPassword';
-    const data = readFile(file).split('\n');
-    const terminalPassword = data
-      .slice(1)
-      .join()
-      .replace(/\D+/g, ' ')
-      .split(' ')
-      .filter((i) => i.trim());
-    const firstStr = data[0].split(',');
-    firstStr[2] = firstStr[2].replace(/ /g, ',');
-    const { 0: companyName, 1: occupation } = firstStr;
-    const obj = {
-      companyName,
-      occupation,
-      emptyStr: '',
-    };
-    const result = data
-      .slice(1)
-      .map((i, t) => `${Object.values(obj)}${reg(i)}${','.repeat(1)}${terminalPassword[t] ?? ','}${','}${1}`)
-      .join('\n');
-    return `${csvHeader}${'\n'}${firstStr.join()}${'\n'}${result}`;
-  },
   getIn(file) {
     const regexp = (str) => str
       .replace(/,/g, '\n') // меняем все , на \n
@@ -46,46 +22,18 @@ export default {
       .join(',');
     return `'${regexp(data)}'`;
   },
-  statusUpd(file) {
+  getDiff(file, file2) {
+    const data1 = readFile(file).split('\n');
+    const data2 = readFile(file2).split('\n');
+    const diff = data1.filter((i) => !data2.includes(i)).join('\n');
+    return diff;
+  },
+  jsonParse(file) {
     const data = readFile(file)
-      .replace(/,/g, '')
       .split('\n')
-      .map((line) => `(${line.split('\t').join(', ')})`)
-      .join(',\n');
-    return data;
-  },
-  coordUpd(file) {
-    const query = readFile(file)
-      .replace(/^.*?(?=id)/gm, '') // уберает все символы до sg (построчно)
-      .replace(/(?<=\s\d+),/g, '.') // замена запятых в данных на точки
-      .replace(/,/g, ' ') // замена запятых-разделителей на пробел
-      .split('\n') // деление на апдейты
-      .filter(({ length: i }) => i)
-      .map((i) => {
-        const [id, latitude, longitude] = i.split(/\s+/g);
-        return `UPDATE test_table
-SET latitude = '${latitude}', longitude = '${longitude}'
-WHERE item_id = '${id}'\n`;
-      })
+      .map((i) => JSON.parse(i));
+    return data
+      .map((i) => i.id)
       .join('\n');
-    return query;
-  },
-  amountUpd(file) {
-    const query = readFile(file)
-      .replace(/,/g, '.')
-      .split('\n')
-      .map((i) => {
-        const [id, amount] = i.split(/\s+/g);
-        const currentDate = new Date();
-        currentDate.setHours(currentDate.getHours() + 3);
-        const formattedDate = currentDate
-          .toISOString()
-          .slice(0, 19)
-          .replace('T', ' ');
-        return `update test_table set amount_1 = '${amount}', amount_2 = '${amount}'
-where type = 'processing' and created_at > '${formattedDate}' and id = '${id}'\n`;
-      })
-      .join('\n');
-    return query;
   },
 };
