@@ -1,11 +1,11 @@
-# Скрипты для автоматизации рутинных задач
+# Scripts for Automating Routine Tasks
 
-**getIn** - Форматирует данные для последующего использования в IN SQL-запроса
+**getIn** - Formats data for subsequent use in SQL IN queries
 
-**getDiff** - Получить разницу двух файлов
+**getDiff** - Compares two files and retrieves the differences
 
-**jsonParse, goodsFunctions** - Обработка JSON файлов
+**jsonParse, goodsFunctions** - JSON file processing
 
-**pullFromLog** - Получить необходимое значение из логов (ID/Номер заказов)
+**pullFromLog** - Extracts the required values from logs (IDs / Order Numbers)
 
-**apiFunctions** - Примеры API запросов
+**apiFunctions** - Examples of API requests
